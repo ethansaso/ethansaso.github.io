@@ -1,5 +1,5 @@
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { LucideArrowRight } from "lucide-react";
+import Icon from "../util/Icon";
 
 const BottomCTA = () => (
   <section id="cta" className="container mx-auto my-32 px-7.5 2xl:px-32">
@@ -20,7 +20,7 @@ const BottomCTA = () => (
           className="w-full md:w-auto text-md font-medium flex items-center justify-center bg-base-content text-black py-2 px-4 rounded-full border-neutral border hover:scale-105 hover:bg-neutral-content transition duration-300"
         >
           Start a conversation
-          <FontAwesomeIcon size="xs" icon={faArrowRight} className="ml-2" />
+          <Icon icon={LucideArrowRight} size={4.5} className="ml-2" />
         </a>
       </div>
     </div>

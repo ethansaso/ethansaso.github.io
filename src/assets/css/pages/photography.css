@@ -7,15 +7,6 @@
   }
 }
 
-@keyframes flowUp {
-  from {
-    margin-bottom: 100px;
-  }
-  to {
-    margin-bottom: 40px;
-  }
-}
-
 .masonry {
   .masonry-card {
     overflow: hidden;
@@ -44,7 +35,7 @@
     color: #fff;
     border-radius: 5px;
     transition: opacity 0.2s ease-in-out;
-    pointer-events: none; // doesn’t block scroll when hidden
+    pointer-events: none; /* doesn’t block scroll when hidden */
 
     &::after {
       content: "";
@@ -74,7 +65,7 @@
     }
   }
 
-  // Touch: shown only when JS adds the class
+  /* Touch: shown only when JS adds the class */
   @media (hover: none), (pointer: coarse) {
     .masonry-img.show-caption .masonry-caption {
       opacity: 1;

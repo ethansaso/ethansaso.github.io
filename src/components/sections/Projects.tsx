@@ -1,5 +1,5 @@
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { LucideArrowRight } from "lucide-react";
+import Icon from "../util/Icon";
 
 const BadgeList = ({ badges }: { badges: string[] }) => {
   return (
@@ -36,7 +36,7 @@ const Projects = () => {
             className="text-right text-primary hover:underline hover:text-accent font-semibold text-nowrap"
           >
             Visit my GitHub
-            <FontAwesomeIcon size="xs" icon={faArrowRight} className="ml-2" />
+            <Icon icon={LucideArrowRight} size={4.5} className="ml-2" />
           </a>
         </div>
       </div>
@@ -87,11 +87,7 @@ const Projects = () => {
     "
               >
                 Visit Site
-                <FontAwesomeIcon
-                  size="xs"
-                  icon={faArrowRight}
-                  className="ml-0"
-                />
+                <Icon icon={LucideArrowRight} size={3.5} className="ml-0" />
               </span>
             </div>
           </div>
@@ -143,11 +139,7 @@ const Projects = () => {
     "
               >
                 Visit Site
-                <FontAwesomeIcon
-                  size="xs"
-                  icon={faArrowRight}
-                  className="ml-0"
-                />
+                <Icon icon={LucideArrowRight} size={3.5} className="ml-0" />
               </span>
             </div>
           </div>
@@ -199,11 +191,7 @@ const Projects = () => {
     "
               >
                 Visit Site
-                <FontAwesomeIcon
-                  size="xs"
-                  icon={faArrowRight}
-                  className="ml-0"
-                />
+                <Icon icon={LucideArrowRight} size={3.5} className="ml-0" />
               </span>
             </div>
           </div>

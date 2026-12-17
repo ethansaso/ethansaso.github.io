@@ -2,9 +2,8 @@
 <html>
 <head>
   <script type="text/javascript">
-    // Get the current path and redirect to it on the main page with a hash
-    var path = window.location.pathname + window.location.search;
-    window.location.replace('/#' + path);
+    // The site has a single page, so any unknown path goes home.
+    window.location.replace('/');
   </script>
 </head>
 <body>

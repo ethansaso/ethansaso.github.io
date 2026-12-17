@@ -1,0 +1,78 @@
+@reference "../../main.css";
+
+body {
+  --theme-gradient: linear-gradient(
+    115deg,
+    var(--color-accent) 0%,
+    oklch(0.78 0.14 145) 50%,
+    var(--color-primary) 100%
+  );
+}
+
+.text-gradient {
+  background: var(--theme-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.splash-wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: center;
+}
+
+.project-section {
+  position: relative;
+}
+
+.project-card {
+  position: relative;
+  border-radius: 1rem; /* rounded-2xl is 1rem */
+  border: 1px solid var(--color-neutral);
+  background: var(--color-base-100);
+  overflow: hidden;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+
+  /* helps prevent flicker on compositing changes */
+  transform: translateZ(0);
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px; /* border thickness */
+  border-radius: inherit;
+  background: var(--theme-gradient);
+  opacity: 0; /* off by default */
+  transition: opacity 150ms ease;
+
+  /* punches out the middle so only the border shows */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card > * {
+  position: relative; /* keep content above the pseudo-element */
+  z-index: -1;
+}
+
+.glass-high {
+  @apply border border-neutral bg-neutral/55;
+  backdrop-filter: blur(4px);
+}
+
+.layered-button-frame {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}

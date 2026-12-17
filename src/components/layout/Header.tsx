@@ -1,6 +1,5 @@
-import { faPagelines } from "@fortawesome/free-brands-svg-icons";
-import { faCode } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { LucideCodeXml, LucideLeaf } from "lucide-react";
+import Icon from "../util/Icon";
 import React, { RefObject, useMemo, useState } from "react";
 import useScrollPosition from "../../hooks/useScrollPosition";
 import useWindowSize from "../../hooks/useWindowSize";
@@ -159,15 +158,17 @@ const Header = ({ pageRef, devMode, setDevMode }: HeaderProps) => {
                 value="lemonade"
                 onChange={toggleTheme}
               />
-              <FontAwesomeIcon
+              <Icon
+                icon={LucideCodeXml}
+                size={4.5}
                 aria-label="enabled"
-                className="text-base-100 w-3! h-3!"
-                icon={faCode}
+                className="text-base-100"
               />
-              <FontAwesomeIcon
+              <Icon
+                icon={LucideLeaf}
+                size={4.5}
                 aria-label="disabled"
-                className="text-base-100 w-3! h-3!"
-                icon={faPagelines}
+                className="text-base-100"
               />
             </label>
             {!hasClickedSwitch && (

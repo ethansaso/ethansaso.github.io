@@ -1,7 +1,7 @@
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { faDove } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { LucideBird } from "lucide-react";
 import EthanPortrait from "../../assets/img/ethansaso.jpeg";
+import Icon from "../util/Icon";
 
 interface HeroProps {
   devPortfolio: boolean;
@@ -40,10 +40,6 @@ const Hero = ({ devPortfolio }: HeroProps) => {
                   <span className="font-semibold text-accent">
                     full-stack developer
                   </span>{" "}
-                  from{" "}
-                  <span className="font-semibold text-accent">
-                    Berkeley, CA
-                  </span>{" "}
                   dedicated to crafting interactive, user-friendly applications
                   and tackling intersectoral challenges with technology.
                 </h1>
@@ -58,8 +54,8 @@ const Hero = ({ devPortfolio }: HeroProps) => {
                     {" "}
                     macro photographer{" "}
                   </span>
-                  from Berkeley, CA fascinated by the unseen worlds of
-                  nearly-microscopic creatures like
+                  fascinated by the unseen worlds of nearly-microscopic
+                  creatures like
                   <span className="text-accent font-semibold">
                     {" "}
                     slime molds
@@ -94,46 +90,42 @@ const Hero = ({ devPortfolio }: HeroProps) => {
                 className="rounded-full w-24 h-24 lg:h-[17rem] lg:w-[17rem] mb-12 lg:mb-4"
                 alt="Ethan Saso"
               />
-              <div className="w-full hidden lg:flex justify-center align-center">
-                <ul className="gap-2.5 flex">
+              <div className="w-full hidden lg:flex justify-center">
+                <ul className="gap-2.5 flex items-center">
                   <a href="https://www.linkedin.com/in/ethansaso/">
                     <li
                       className={
-                        "hover:scale-105 hover:text-sky-600 transition-transform duration-200 rounded-full p-2.5 " +
+                        "hover:scale-105 hover:text-sky-600 transition-transform duration-200 rounded-full size-11.5 flex items-center justify-center " +
                         (devPortfolio
                           ? "glass-high shadow-xl shadow-black/20"
                           : "bg-base-100 border-neutral border")
                       }
                     >
-                      <FontAwesomeIcon
-                        size="lg"
-                        icon={faLinkedin}
-                        className="relative top-px"
-                      />
+                      <Icon icon={faLinkedin} size={5} />
                     </li>
                   </a>
                   <a href="https://github.com/ethansaso">
                     <li
                       className={
-                        "hover:scale-105 hover:text-cyan-900 transition-transform duration-200 rounded-full p-2.5 " +
+                        "hover:scale-105 hover:text-cyan-900 transition-transform duration-200 rounded-full size-11.5 flex items-center justify-center " +
                         (devPortfolio
                           ? "glass-high shadow-xl shadow-black/20"
                           : "bg-base-100 border-neutral border")
                       }
                     >
-                      <FontAwesomeIcon size="lg" icon={faGithub} />
+                      <Icon icon={faGithub} size={5} />
                     </li>
                   </a>
                   <a href="https://www.inaturalist.org/people/ethansaso">
                     <li
                       className={
-                        "hover:scale-105 hover:text-lime-600 transition-transform duration-200 rounded-full p-2.5 " +
+                        "hover:scale-105 hover:text-lime-600 transition-transform duration-200 rounded-full size-11.5 flex items-center justify-center " +
                         (devPortfolio
                           ? "glass-high shadow-xl shadow-black/20"
                           : "bg-base-100 border-neutral border")
                       }
                     >
-                      <FontAwesomeIcon size="lg" icon={faDove} />
+                      <Icon icon={LucideBird} size={6} />
                     </li>
                   </a>
                 </ul>

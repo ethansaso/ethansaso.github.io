@@ -1,52 +1,8 @@
 @import "tailwindcss";
 
+/* Only the built-in theme that the header toggle switches to is loaded. */
 @plugin "daisyui" {
-  themes: all;
-}
-@plugin "daisyui/theme" {
-  name: "rainy-redwood";
-  default: false;
-  prefersdark: false;
-  color-scheme: "dark";
-
-  --color-base-100: oklch(0.25 0.013 175);
-  --color-base-200: oklch(21% 0.013 175);
-  --color-base-300: oklch(17% 0.013 175);
-
-  --color-base-content: oklch(96.5% 0.007 90);
-
-  --color-primary: oklch(68% 0.14 140);
-  --color-primary-content: oklch(14% 0.02 140);
-
-  --color-secondary: oklch(74% 0.08 125);
-  --color-secondary-content: oklch(16% 0.02 125);
-
-  --color-accent: oklch(70% 0.14 45);
-  --color-accent-content: oklch(16% 0.025 45);
-
-  --color-neutral: oklch(0.3 0.013 175);
-  --color-neutral-content: oklch(70% 0.007 90);
-
-  --color-info: oklch(74% 0.11 225);
-  --color-info-content: oklch(14% 0.02 225);
-
-  --color-success: oklch(70% 0.14 150);
-  --color-success-content: oklch(14% 0.02 150);
-
-  --color-warning: oklch(84% 0.14 85);
-  --color-warning-content: oklch(16% 0.025 85);
-
-  --color-error: oklch(70% 0.17 25);
-  --color-error-content: oklch(14% 0.02 25);
-
-  --radius-selector: 1rem;
-  --radius-field: 2rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
+  themes: lemonade;
 }
 
 @plugin "daisyui/theme" {
@@ -104,8 +60,18 @@ html {
 
 body {
   margin: 0;
-  font-family: "Cabin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-family:
+    "Cabin",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
