@@ -1,64 +1,49 @@
-import {
-  faGithub,
-  faLinkedin,
-  faYoutube,
-} from "@fortawesome/free-brands-svg-icons";
-import classNames from "classnames";
-import { LucideBird } from "lucide-react";
-import Icon from "../util/Icon";
+import { Link } from "@tanstack/react-router";
+import Logo from "../util/Logo";
+import SocialLinks from "../util/SocialLinks";
+import Wave from "../util/Wave";
+import { NAV_LINKS } from "./Header";
 
-interface FooterProps {
-  devPortfolio: boolean;
-}
-
-const Footer = ({ devPortfolio }: FooterProps) => {
+function Footer() {
   return (
-    <footer
-      className={
-        "h-auto footer w-full border-t border-neutral px-3 py-4" +
-        (devPortfolio ? " bg-base-300 text-neutral-content" : "")
-      }
-    >
-      <div
-        className={classNames(
-          "w-full container flex items-center justify-between px-7.5 2xl:px-32 mx-auto text-sm flex-wrap-reverse md:flex-nowrap",
-        )}
-      >
-        <div className="md:flex-1 md:mr-auto">
-          <div className="flex gap-2">
-            ©<span>Ethan Saso</span>
+    <footer className="mt-24 text-base-200">
+      <Wave />
+      <div className="grain bg-base-200 text-base-content">
+        <div className="container mx-auto flex flex-col gap-10 px-6 pt-10 pb-12 md:flex-row md:items-end md:justify-between md:px-10">
+          <div className="flex flex-col gap-4">
+            <Link
+              to="/"
+              className="flex w-fit items-center gap-2.5 rounded-full"
+            >
+              <Logo className="size-7 text-leaf" />
+              <span className="font-display text-xl font-bold">Ethan Saso</span>
+            </Link>
+            <nav aria-label="Footer">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                {NAV_LINKS.map(({ to, label }) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div className="flex flex-col gap-3 md:items-end">
+            <SocialLinks
+              className="-ml-3 md:-mr-3 md:ml-0"
+              linkClassName="hover:bg-base-300"
+            />
+            <p className="text-sm">© {new Date().getFullYear()} Ethan Saso</p>
           </div>
         </div>
-        <ul
-          className={classNames(
-            "hidden md:flex border rounded-full px-3 py-2 gap-5 border-bline border-neutral text-base-content",
-            { "bg-base-200": devPortfolio },
-          )}
-        >
-          <li className="hover:scale-125 hover:text-sky-600 hover:mx-1 transition-[transform,margin] duration-200">
-            <a href="https://www.linkedin.com/in/ethansaso/">
-              <Icon icon={faLinkedin} size={3.5} />
-            </a>
-          </li>
-          <li className="hover:scale-125 hover:text-cyan-900 hover:mx-1 transition-[transform,margin] duration-200">
-            <a href="https://github.com/ethansaso">
-              <Icon icon={faGithub} size={3.5} />
-            </a>
-          </li>
-          <li className="hover:scale-125 hover:text-lime-600 hover:mx-1 transition-[transform,margin] duration-200">
-            <a href="https://www.inaturalist.org/people/ethansaso">
-              <Icon icon={LucideBird} size={4.5} />
-            </a>
-          </li>
-          <li className="hover:scale-125 hover:text-red-500 hover:mx-1 transition-[transform,margin] duration-200">
-            <a href="https://www.youtube.com/@ethansaso">
-              <Icon icon={faYoutube} size={3.5} />
-            </a>
-          </li>
-        </ul>
       </div>
     </footer>
   );
-};
+}
 
 export default Footer;

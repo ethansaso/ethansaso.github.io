@@ -1,233 +1,266 @@
 {
-    "aferruginea1.jpg": {
-        "title": "Arcyria ferruginea",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Mar 2023",
-        "location": "Reinhardt Redwood Regional Park"
-    },
-    "arcyria1.jpg": {
-        "title": "Arcyria sp.",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Jan 2023",
-        "location": "UC Berkeley Campus"
-    },
-    "avivida1.jpg": {
-        "title": "Argia vivida",
-        "type": "Insect",
-        "device": "tg6",
-        "date": "Sep 2023",
-        "location": "UC Berkeley Campus"
-    },
-    "avulgare1.jpg": {
-        "title": "Auriscalpium vulgare",
-        "type": "Fungus",
-        "device": "tg6",
-        "date": "Aug 2023",
-        "location": "Point Reyes"
-    },
-    "cargillacea1.jpg": {
-        "title": "Cribraria argillacea",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Oct 2023",
-        "location": "UC Berkeley Campus"
-    },
-    "cargillacea2.jpg": {
-        "title": "Cribraria argillacea",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Oct 2023",
-        "location": "UC Berkeley Campus"
-    },
-    "ccornea1.jpg": {
-        "title": "Calocera cornea",
-        "type": "Fungus",
-        "device": "tg6",
-        "date": "Dec 2023",
-        "location": "Portola Redwoods"
-    },
-    "cminutum1.jpeg": {
-        "title": "Craterium minutum",
-        "type": "Slime mold",
-        "device": "a52",
-        "date": "Dec 2022",
-        "location": "Golden Gate Park"
-    },
-    "cnigra1.jpg": {
-        "title": "Comatricha nigra",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Jan 2024",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "cnigra2.jpg": {
-        "title": "Comatricha nigra",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Jun 2023",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "cnigra3.jpg": {
-        "title": "Comatricha nigra",
-        "type": "Slime mold",
-        "device": "a52",
-        "date": "Dec 2022",
-        "location": "Tilden Regional Park"
-    },
-    "cquercophila1.jpg": {
-        "title": "Collybiopsis quercophila",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Aug 2023",
-        "location": "UC Berkeley Campus"
-    },
-    "ddictyosporum1.jpg": {
-        "title": "Diachea dictyosporum",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Jan 2024",
-        "location": "Tamalpais Valley"
-    },
-    "entiminae1.jpg": {
-        "title": "Entiminae",
-        "type": "Insect",
-        "device": "tg6",
-        "date": "May 2023",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "fungi1.jpg": {
-        "title": "Unknown fungus",
-        "type": "Fungus",
-        "device": "a52",
-        "date": "Jan 2023",
-        "location": "UC Berkeley Campus"
-    },
-    "galpina1.jpg": {
-        "title": "Guepiniopsis alpina",
-        "type": "Fungus",
-        "device": "tg6",
-        "date": "May 2023",
-        "location": "Mt. Shasta"
-    },
-    "lamproderma1.jpg": {
-        "title": "Lamproderma sp.",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "May 2023",
-        "location": "Mt. Shasta"
-    },
-    "lamproderma2.jpg": {
-        "title": "Lamproderma sp.",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "May 2023",
-        "location": "Mt. Shasta"
-    },
-    "lpubescens1.jpeg": {
-        "title": "Lactarius pubescens",
-        "type": "Fungus",
-        "device": "a52",
-        "date": "Nov 2022",
-        "location": "UC Berkeley Campus"
-    },
-    "mnivicola1.jpg": {
-        "title": "Mycena nivicola",
-        "type": "Fungus",
-        "device": "tg6",
-        "date": "May 2024",
-        "location": "Mt. Shasta"
-    },
-    "mtenerrima1.jpg": {
-        "title": "Mycena tenerrima",
-        "type": "Fungus",
-        "device": "tg6",
-        "date": "Apr 2023",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "nleucopus1.jpg": {
-        "title": "Nannengaella leucopus",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Mar 2023",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "patropurpurascens1.jpeg": {
-        "title": "Punctularia atropurpurascens",
-        "type": "Fungus",
-        "device": "a52",
-        "date": "Nov 2021",
-        "location": "Fall Creek"
-    },
-    "pnidulans1.jpg": {
-        "title": "Phyllotopsis nidulans",
-        "type": "Fungus",
-        "device": "tg6",
-        "date": "Mar 2023",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "physarum1.jpg": {
-        "title": "Physarum sp.",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Dec 2023",
-        "location": "Portola Redwoods"
-    },
-    "physarum2.jpg": {
-        "title": "Physarum sp.",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Mar 2023",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "ptenothrix1.jpg": {
-        "title": "Pterothrix sp.",
-        "type": "Springtail",
-        "device": "tg6",
-        "date": "Mar 2023",
-        "location": "Sanborn County Park"
-    },
-    "ptychostomum1.jpg": {
-        "title": "Ptychostomum",
-        "type": "Moss",
-        "device": "tg6",
-        "date": "Mar 2024",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "sarcoscypha1.jpg": {
-        "title": "Sarcoscypha sp.",
-        "type": "Fungus",
-        "device": "tg6",
-        "date": "Nov 2023",
-        "location": "Point Reyes"
-    },
-    "styphina1.jpg": {
-        "title": "Stemonitopsis typhina",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Mar 2024",
-        "location": "Strawberry Canyon, Berkeley"
-    },
-    "tbotrytis1.jpg": {
-        "title": "Trichia botrytis",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "Jan 2023",
-        "location": "Point Reyes"
-    },
-    "tfurfuracea1.jpg": {
-        "title": "Tubaria furfuracea",
-        "type": "Fungus",
-        "device": "a52",
-        "date": "Dec 2022",
-        "location": "Tilden Regional Park"
-    },
-    "trichia1.jpg": {
-        "title": "Trichia sp.",
-        "type": "Slime mold",
-        "device": "tg6",
-        "date": "May 2023",
-        "location": "Mt. Shasta"
-    }
+  "aferruginea1.jpg": {
+    "title": "Arcyria ferruginea",
+    "type": "Slime mold",
+    "date": "Mar 2023",
+    "location": "Reinhardt Redwood Regional Park",
+    "width": 2048,
+    "height": 1534
+  },
+  "arcyria1.jpg": {
+    "title": "Arcyria sp.",
+    "type": "Slime mold",
+    "date": "Jan 2023",
+    "location": "UC Berkeley Campus",
+    "width": 2048,
+    "height": 1537
+  },
+  "avivida1.jpg": {
+    "title": "Argia vivida",
+    "type": "Insect",
+    "date": "Sep 2023",
+    "location": "UC Berkeley Campus",
+    "width": 2048,
+    "height": 2048
+  },
+  "avulgare1.jpg": {
+    "title": "Auriscalpium vulgare",
+    "type": "Fungus",
+    "date": "Aug 2023",
+    "location": "Point Reyes",
+    "width": 1536,
+    "height": 2048
+  },
+  "cargillacea1.jpg": {
+    "title": "Cribraria argillacea",
+    "type": "Slime mold",
+    "date": "Oct 2023",
+    "location": "UC Berkeley Campus",
+    "width": 2048,
+    "height": 2048
+  },
+  "cargillacea2.jpg": {
+    "title": "Cribraria argillacea",
+    "type": "Slime mold",
+    "date": "Oct 2023",
+    "location": "UC Berkeley Campus",
+    "width": 1771,
+    "height": 1417
+  },
+  "ccornea1.jpg": {
+    "title": "Calocera cornea",
+    "type": "Fungus",
+    "date": "Dec 2023",
+    "location": "Portola Redwoods",
+    "width": 2048,
+    "height": 1534
+  },
+  "cminutum1.jpeg": {
+    "title": "Craterium minutum",
+    "type": "Slime mold",
+    "date": "Dec 2022",
+    "location": "Golden Gate Park",
+    "width": 2048,
+    "height": 1150
+  },
+  "cnigra1.jpg": {
+    "title": "Comatricha nigra",
+    "type": "Slime mold",
+    "date": "Jan 2024",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 1122,
+    "height": 1122
+  },
+  "cnigra2.jpg": {
+    "title": "Comatricha nigra",
+    "type": "Slime mold",
+    "date": "Jun 2023",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 1437,
+    "height": 1437
+  },
+  "cnigra3.jpg": {
+    "title": "Comatricha nigra",
+    "type": "Slime mold",
+    "date": "Dec 2022",
+    "location": "Tilden Regional Park",
+    "width": 1152,
+    "height": 2048
+  },
+  "cquercophila1.jpg": {
+    "title": "Collybiopsis quercophila",
+    "type": "Slime mold",
+    "date": "Aug 2023",
+    "location": "UC Berkeley Campus",
+    "width": 1075,
+    "height": 1433
+  },
+  "ddictyosporum1.jpg": {
+    "title": "Diachea dictyosporum",
+    "type": "Slime mold",
+    "date": "Jan 2024",
+    "location": "Tamalpais Valley",
+    "width": 1358,
+    "height": 1358
+  },
+  "entiminae1.jpg": {
+    "title": "Entiminae",
+    "type": "Insect",
+    "date": "May 2023",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 2048,
+    "height": 1536
+  },
+  "fungi1.jpg": {
+    "title": "Unknown fungus",
+    "type": "Fungus",
+    "date": "Jan 2023",
+    "location": "UC Berkeley Campus",
+    "width": 2048,
+    "height": 1536
+  },
+  "galpina1.jpg": {
+    "title": "Guepiniopsis alpina",
+    "type": "Fungus",
+    "date": "May 2023",
+    "location": "Mt. Shasta",
+    "width": 1868,
+    "height": 1868
+  },
+  "lamproderma1.jpg": {
+    "title": "Lamproderma sp.",
+    "type": "Slime mold",
+    "date": "May 2023",
+    "location": "Mt. Shasta",
+    "width": 2048,
+    "height": 1536
+  },
+  "lamproderma2.jpg": {
+    "title": "Lamproderma sp.",
+    "type": "Slime mold",
+    "date": "May 2023",
+    "location": "Mt. Shasta",
+    "width": 1536,
+    "height": 2048
+  },
+  "lpubescens1.jpeg": {
+    "title": "Lactarius pubescens",
+    "type": "Fungus",
+    "date": "Nov 2022",
+    "location": "UC Berkeley Campus",
+    "width": 1152,
+    "height": 2048
+  },
+  "mnivicola1.jpg": {
+    "title": "Mycena nivicola",
+    "type": "Fungus",
+    "date": "May 2024",
+    "location": "Mt. Shasta",
+    "width": 1533,
+    "height": 2048
+  },
+  "mtenerrima1.jpg": {
+    "title": "Mycena tenerrima",
+    "type": "Fungus",
+    "date": "Apr 2023",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 1536,
+    "height": 2048
+  },
+  "nleucopus1.jpg": {
+    "title": "Nannengaella leucopus",
+    "type": "Slime mold",
+    "date": "Mar 2023",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 824,
+    "height": 958
+  },
+  "patropurpurascens1.jpeg": {
+    "title": "Punctularia atropurpurascens",
+    "type": "Fungus",
+    "date": "Nov 2021",
+    "location": "Fall Creek",
+    "width": 2048,
+    "height": 1152
+  },
+  "pnidulans1.jpg": {
+    "title": "Phyllotopsis nidulans",
+    "type": "Fungus",
+    "date": "Mar 2023",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 2048,
+    "height": 1536
+  },
+  "physarum1.jpg": {
+    "title": "Physarum sp.",
+    "type": "Slime mold",
+    "date": "Dec 2023",
+    "location": "Portola Redwoods",
+    "width": 2048,
+    "height": 1152
+  },
+  "physarum2.jpg": {
+    "title": "Physarum sp.",
+    "type": "Slime mold",
+    "date": "Mar 2023",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 1020,
+    "height": 1190
+  },
+  "ptenothrix1.jpg": {
+    "title": "Pterothrix sp.",
+    "type": "Springtail",
+    "date": "Mar 2023",
+    "location": "Sanborn County Park",
+    "width": 1423,
+    "height": 1067
+  },
+  "ptychostomum1.jpg": {
+    "title": "Ptychostomum",
+    "type": "Moss",
+    "date": "Mar 2024",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 2048,
+    "height": 2048
+  },
+  "sarcoscypha1.jpg": {
+    "title": "Sarcoscypha sp.",
+    "type": "Fungus",
+    "date": "Nov 2023",
+    "location": "Point Reyes",
+    "width": 2048,
+    "height": 1536
+  },
+  "styphina1.jpg": {
+    "title": "Stemonitopsis typhina",
+    "type": "Slime mold",
+    "date": "Mar 2024",
+    "location": "Strawberry Canyon, Berkeley",
+    "width": 2048,
+    "height": 2048
+  },
+  "tbotrytis1.jpg": {
+    "title": "Trichia botrytis",
+    "type": "Slime mold",
+    "date": "Jan 2023",
+    "location": "Point Reyes",
+    "width": 1063,
+    "height": 1416
+  },
+  "tfurfuracea1.jpg": {
+    "title": "Tubaria furfuracea",
+    "type": "Fungus",
+    "date": "Dec 2022",
+    "location": "Tilden Regional Park",
+    "width": 1137,
+    "height": 2048
+  },
+  "trichia1.jpg": {
+    "title": "Trichia sp.",
+    "type": "Slime mold",
+    "date": "May 2023",
+    "location": "Mt. Shasta",
+    "width": 1954,
+    "height": 1954
+  }
 }

@@ -3,14 +3,20 @@ import classNames from "classnames";
 import type { LucideIcon } from "lucide-react";
 import { SVGProps } from "react";
 
+/** An icon drawn from a single path, for logos that neither icon set has. */
+export interface PathIcon {
+  viewBox: string;
+  path: string;
+}
+
 /** A step on Tailwind's spacing scale, so `4` renders like `h-4`. */
 type IconSize = 3 | 3.5 | 4 | 4.5 | 5 | 6 | 8;
 
 type Breakpoint = "base" | "sm" | "md" | "lg" | "xl" | "2xl";
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, "ref"> & {
-  /** A Lucide icon, or a Font Awesome brand icon for logos Lucide lacks. */
-  icon: LucideIcon | IconDefinition;
+  /** A Lucide icon, a Font Awesome brand icon for logos Lucide lacks, or a path icon for logos neither has. */
+  icon: LucideIcon | IconDefinition | PathIcon;
   /** Icon height, either fixed or per breakpoint, such as `{ base: 4, lg: 5 }`. */
   size: IconSize | Partial<Record<Breakpoint, IconSize>>;
 };
@@ -86,6 +92,21 @@ function Icon({ icon, size, className, ...props }: IconProps) {
     ),
     className,
   );
+
+  if ("viewBox" in icon) {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={icon.viewBox}
+        fill="currentColor"
+        aria-hidden={props["aria-label"] ? undefined : true}
+        className={classes}
+        {...props}
+      >
+        <path d={icon.path} />
+      </svg>
+    );
+  }
 
   if (!("prefix" in icon)) {
     const LucideComponent = icon;

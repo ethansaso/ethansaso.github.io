@@ -1,142 +1,70 @@
-import classNames from "classnames";
-import { useState } from "react";
-import companiesBerkeley from "../../assets/img/companies/berkeley.png";
-import companiesHUMR from "../../assets/img/companies/humr.png";
-import companiesRadiant from "../../assets/img/companies/radiant.jpg";
-import useWindowSize from "../../hooks/useWindowSize";
-import ArrowListItem from "../util/ArrowListItem";
-import Card from "../util/Card";
-import ExperienceItem, { Experience } from "./about/ExperienceItem";
+import { Link } from "@tanstack/react-router";
+import chitonPhoto from "../../assets/img/scroller/3-chiton.jpg";
+import chanterellePhoto from "../../assets/img/scroller/5-chanterelle.jpg";
+import Fern from "../util/botanical/Fern";
+import Leaf from "../util/botanical/Leaf";
 
-const EXPERIENCES: Experience[] = [
-  {
-    name: "Radiant",
-    href: "https://www.radiantnuclear.com/",
-    logo: companiesRadiant,
-    logoAlt: "Radiant Logo",
-    start: { label: "Mar 2026", dateTime: "2026-03" },
-    details: ["Frontend Engineer"],
-  },
-  {
-    name: "Apteron",
-    href: "https://www.apteron.org/",
-    logo: companiesHUMR,
-    logoAlt: "Apteron Logo",
-    padLogo: true,
-    logoBackdrop: true,
-    start: { label: "Oct 2024", dateTime: "2024-10" },
-    end: { label: "Dec 2025", dateTime: "2025-12" },
-    details: ["Full-Stack Engineer"],
-  },
-  {
-    name: "UC Berkeley",
-    href: "https://www.berkeley.edu/",
-    logo: companiesBerkeley,
-    logoAlt: "UC Berkeley Logo",
-    start: { label: "Fall 2020", dateTime: "2020" },
-    end: { label: "Spring 2024", dateTime: "2024" },
-    details: [
-      "B.S. Molecular Environmental Biology",
-      "Minor in Computer Science",
-    ],
-  },
-];
-
-const SKILLS = [
-  "TypeScript",
-  "React",
-  "Node.js",
-  "TanStack",
-  "Python",
-  "CSS (Tailwind)",
-  "Go",
-  "PostgreSQL",
-];
-
-const About = () => {
-  const { width } = useWindowSize();
-  const [readMoreClicked, setReadMoreClicked] = useState(false);
-
-  const showReadMore = width < 640 && !readMoreClicked;
-
-  const handleReadMoreClicked = () => {
-    setReadMoreClicked(true);
-  };
-
+function About() {
   return (
     <section
-      id="about"
-      className="container flex flex-col gap-8 mx-auto px-7.5 2xl:px-32 mb-48"
+      aria-labelledby="intro-heading"
+      className="container mx-auto px-6 pt-20 pb-20 md:px-10 lg:pt-32 lg:pb-28"
     >
-      <div className="flex flex-col lg:flex-row gap-8 items-stretch justify-center">
-        <Card title="About me" className="flex-1">
-          <div
-            className={classNames(
-              "text-md leading-normal font-medium text-neutral-content",
-              { "max-h-80 overflow-hidden": showReadMore },
-            )}
+      <div className="grid items-center gap-20 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
+        <div className="max-w-xl">
+          <h1
+            id="intro-heading"
+            className="font-display text-5xl font-extrabold md:text-6xl"
           >
-            <p className="mb-4">
-              Hi! I'm Ethan, a software engineer passionate about building
-              accessible, impactful tools with code.
-            </p>
-            <p className="mb-4">
-              Growing up mushroom hunting in California's diverse landscapes, I
-              developed an early appreciation for interconnected systems. I
-              initially carried that fascination into biology at UC Berkeley.
-              However, once I was introduced to programming through
-              bioinformatics coursework, I found myself increasingly drawn to
-              software as a way to design and model ideas.
-            </p>
-            <p className="mb-4">
-              I went on to explore topics ranging from digital circuit design to
-              database architecture, ultimately settling on full-stack
-              development as a way to build universally accessible applications
-              that address real-world problems.
+            Ethan Saso
+          </h1>
+          <div className="mt-8 flex flex-col gap-5 text-lg leading-relaxed text-base-content/80">
+            <p>
+              Hey there! I'm a full-stack developer specializing in data-driven
+              applications that intuitively model complex systems.
             </p>
             <p>
-              When I'm not programming, you can find me out in the hills and/or
-              behind a camera lens. Feel free to check out my photography
-              portfolio using the switch in the upper right corner!
+              I'm also a community scientist and educator. I've been
+              mushrooming, botanizing, and tidepooling the PNW my whole life,
+              always on the hunt for something new.
+            </p>
+            <p>
+              My camera is my tool of choice for documenting biodiversity.{" "}
+              <Link
+                to="/photography"
+                className="font-semibold text-leaf underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+              >
+                Check out my photos!
+              </Link>
             </p>
           </div>
-          {showReadMore && (
-            <div className="absolute bottom-0 left-0 flex justify-center w-full">
-              <button
-                onClick={handleReadMoreClicked}
-                className="glass-high px-4 py-1.5 mb-8 rounded-full border border-neutral text-sm z-10 shadow-black/20 shadow-xl hover:scale-105 transition-all duration-200"
-              >
-                Read more
-              </button>
-              <div className="absolute w-full h-36 bottom-0 bg-linear-to-t from-base-100 from-20% to-transparent z-1" />
-            </div>
-          )}
-        </Card>
-        <Card title="Education & Experience" className="xl:w-4/12">
-          <ol className="flex flex-col gap-7 mt-2">
-            {EXPERIENCES.map((experience) => (
-              <ExperienceItem
-                key={`${experience.name}-${experience.start.dateTime}`}
-                {...experience}
-              />
-            ))}
-          </ol>
-        </Card>
+        </div>
+        <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:order-first">
+          <div
+            aria-hidden="true"
+            className="rounded-pebble absolute -inset-6 translate-x-6 translate-y-4 bg-secondary/20"
+          />
+          <Fern className="absolute -top-12 -left-10 h-48 -rotate-[24deg] text-primary/60" />
+          <img
+            src={chitonPhoto}
+            alt="Ethan smiling at the tide pools at sunset, holding a large reddish chiton in both hands."
+            width={720}
+            height={900}
+            fetchPriority="high"
+            className="rounded-pebble-alt relative aspect-[4/5] w-4/5 object-cover shadow-lg shadow-neutral/15"
+          />
+          <img
+            src={chanterellePhoto}
+            alt="A hand holding two golden chanterelle mushrooms."
+            width={670}
+            height={894}
+            className="rounded-pebble absolute right-0 -bottom-10 aspect-square w-[45%] rotate-6 border-6 border-base-100 object-cover shadow-lg shadow-neutral/15"
+          />
+          <Leaf className="absolute -bottom-14 left-[38%] h-14 rotate-[-120deg] text-primary" />
+        </div>
       </div>
-      <Card title="Skills">
-        <p className="mb-4 text-neutral-content font-medium">
-          I primarily work with open-source tools and frameworks that support
-          long-term maintainability and public collaboration. Some of the
-          technologies I particularly enjoy:
-        </p>
-        <ul className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {SKILLS.map((skill) => (
-            <ArrowListItem key={skill}>{skill}</ArrowListItem>
-          ))}
-        </ul>
-      </Card>
     </section>
   );
-};
+}
 
 export default About;

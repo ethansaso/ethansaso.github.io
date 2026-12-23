@@ -1,0 +1,34 @@
+---
+title: "Placeholder: how to write a post"
+date: 2026-12-18
+summary: A sample post that shows the post format. It's a draft, so it only appears in development.
+draft: true
+---
+
+**This is a placeholder post.** It's marked `draft: true`, so it shows up only on the dev server (`npm run dev`) and never in a production build. Delete it once a real post exists.
+
+## Adding a post
+
+1. Create a file in `src/content/blog/`. Its name becomes the URL, so `first-post.mdx` is served at `/blog/first-post`.
+2. Start the file with frontmatter:
+
+   ```yaml
+   ---
+   title: My first post
+   date: 2027-01-15
+   summary: One or two sentences for the blog listing.
+   draft: false
+   ---
+   ```
+
+   `title` and `date` (in `YYYY-MM-DD` form) are required. `summary` and `draft` are optional, and so is `spotify`, a Spotify share link (such as `https://open.spotify.com/track/...`) that shows a player above the post.
+
+3. Write the post in Markdown below the frontmatter. Posts are listed newest first.
+
+## What Markdown can do here
+
+Paragraphs, **bold**, _italics_, [links](https://klados.bio), lists, `inline code`, and fenced code blocks all work.
+
+> Block quotes work too.
+
+Because posts are [MDX](https://mdxjs.com/), a post can also import and render a React component.

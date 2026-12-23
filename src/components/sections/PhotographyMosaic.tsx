@@ -1,129 +1,100 @@
-import { Masonry } from "masonic";
-import { useEffect, useRef, useState } from "react";
-import rawImages from "../../data/images.json";
-import { photoMap } from "../../util/photoMap";
+import {
+  MasonryScroller,
+  useContainerPosition,
+  usePositioner,
+  useResizeObserver,
+} from "masonic";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { Photo, PHOTOS } from "../../util/photoMap";
+import Lightbox, { LightboxImage } from "../util/Lightbox";
 
-const deviceNames = {
-  a52: "Samsung Galaxy A52",
-  tg6: "Olympus TG-6",
-} as const;
-
-type DeviceKey = keyof typeof deviceNames;
-
-interface ImageData {
-  type: string;
-  title: string;
-  date: string;
-  location: string;
-  device: DeviceKey;
+interface PhotoCardProps {
+  data: Photo;
+  onOpen: (image: LightboxImage) => void;
 }
 
-interface MasonryData extends ImageData {
-  filename: string;
+function withArticle(word: string) {
+  return /^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`;
 }
 
-const images = rawImages as Record<string, ImageData>;
+function subscribeToResize(callback: () => void) {
+  window.addEventListener("resize", callback);
+  return () => window.removeEventListener("resize", callback);
+}
 
-const TAP_MOVE_PX = 8;
+function getWindowWidth() {
+  return window.innerWidth;
+}
 
-const MasonryCard = ({ data }: { data: MasonryData }) => {
-  const { filename, type, title, date, location, device } = data;
-  const src = photoMap[filename] ?? "";
-
-  const [showCaption, setShowCaption] = useState(false);
-  const startXY = useRef<{ x: number; y: number } | null>(null);
-  const scrollingRef = useRef(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      scrollingRef.current = true;
-      if (showCaption) setShowCaption(false);
-      // allow a new tap after scroll momentum
-      const id = window.setTimeout(() => {
-        scrollingRef.current = false;
-      }, 150);
-      return () => window.clearTimeout(id);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [showCaption]);
-
-  const onPointerDown: React.PointerEventHandler<HTMLDivElement> = (e) => {
-    if (e.pointerType === "mouse") return; // mouse handled via :hover CSS
-    startXY.current = { x: e.clientX, y: e.clientY };
-  };
-
-  const onPointerUp: React.PointerEventHandler<HTMLDivElement> = (e) => {
-    if (e.pointerType === "mouse") return;
-    if (!startXY.current || scrollingRef.current) return;
-    const dx = e.clientX - startXY.current.x;
-    const dy = e.clientY - startXY.current.y;
-    const moved = Math.hypot(dx, dy) > TAP_MOVE_PX;
-    if (!moved) setShowCaption((v) => !v); // deliberate tap
-    startXY.current = null;
-  };
-
-  // Close if anything else is tapped
-  useEffect(() => {
-    if (!showCaption) return;
-    const close = () => setShowCaption(false);
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [showCaption]);
+function PhotoCard({ data, onOpen }: PhotoCardProps) {
+  const { src, title, type, date, location, width, height } = data;
+  const alt = `${title}, ${withArticle(type.toLowerCase())}, photographed at ${location}`;
 
   return (
-    <div key={filename} className="masonry-card">
-      <div
-        className={`masonry-img ${showCaption ? "show-caption" : ""}`}
-        style={{ position: "relative", touchAction: "pan-y" }}
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
+    <figure className="group">
+      <button
+        type="button"
+        aria-label={`Enlarge: ${alt}`}
+        aria-haspopup="dialog"
+        onClick={() => onOpen({ src, alt, width, height })}
+        className="block w-full cursor-zoom-in overflow-hidden rounded-3xl bg-base-200 shadow-sm"
       >
-        <div className="masonry-caption" aria-hidden={!showCaption}>
-          <div className="masonry-caption-type">DATE</div>
-          <div className="masonry-caption-text">{date || "Unknown"}</div>
-          <div className="masonry-caption-type">LOCATION</div>
-          <div className="masonry-caption-text">{location || "Unknown"}</div>
-          <div className="masonry-caption-type">DEVICE</div>
-          <div className="masonry-caption-text">
-            {deviceNames[device] ?? "hi"}
-          </div>
-        </div>
-        <img src={src} alt={title} />
-      </div>
-      <div className="masonry-title">
-        <h1 style={{ marginBottom: 0, color: "#888" }}>{type}</h1>
-        <h5 style={{ marginTop: 0, color: "#000" }}>{title}</h5>
-      </div>
-    </div>
-  );
-};
-
-function Photos() {
-  const items: MasonryData[] = Object.entries(images).map(
-    ([filename, meta]) => ({
-      filename,
-      ...meta,
-    })
-  );
-
-  return (
-    <div
-      id="photos"
-      className="w-full px-7.5 py-12 lg:px-20 flex justify-center items-center"
-    >
-      <div className="w-full max-w-7xl">
-        <Masonry
-          className="masonry"
-          columnGutter={25}
-          columnWidth={300}
-          overscanBy={Infinity}
-          items={items}
-          render={MasonryCard}
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
         />
-      </div>
-    </div>
+      </button>
+      <figcaption className="px-2 pt-3 pb-2">
+        <p className="font-display text-lg font-bold">{title}</p>
+        <p className="mt-0.5 text-sm font-semibold text-leaf">
+          {type} · {location}
+        </p>
+        <p className="mt-0.5 text-sm text-base-content/75">{date}</p>
+      </figcaption>
+    </figure>
   );
 }
 
-export default Photos;
+function PhotographyMosaic() {
+  const [open, setOpen] = useState<LightboxImage | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const windowWidth = useSyncExternalStore(subscribeToResize, getWindowWidth);
+  const { offset, width } = useContainerPosition(containerRef, [windowWidth]);
+  const positioner = usePositioner({
+    width,
+    columnWidth: 300,
+    columnGutter: 28,
+  });
+  const resizeObserver = useResizeObserver(positioner);
+  // A stable render function keeps Masonry from remounting every card when the lightbox opens.
+  const renderCard = useCallback(
+    ({ data }: { data: Photo }) => <PhotoCard data={data} onOpen={setOpen} />,
+    [],
+  );
+
+  return (
+    <>
+      {/* Photos wait for the container's width, because cards measured at any
+          other width leave stale heights that misplace them for a frame. */}
+      <MasonryScroller
+        items={width ? PHOTOS : []}
+        containerRef={containerRef}
+        offset={offset}
+        height={window.innerHeight}
+        positioner={positioner}
+        resizeObserver={resizeObserver}
+        render={renderCard}
+        itemKey={(photo) => photo.filename}
+        role="list"
+        overscanBy={Infinity}
+      />
+      <Lightbox image={open} onClose={() => setOpen(null)} />
+    </>
+  );
+}
+
+export default PhotographyMosaic;
